@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use nablafem, please cite it as below."
+type: software
+title: "nablafem: A lightweight symbolic finite element library"
+version: 0.1.0
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/magshaban/nablafem"
+url: "https://github.com/magshaban/nablafem"
+authors:
+  - family-names: "Shaban"
+    given-names: "Maged"
+    orcid: "https://orcid.org/0000-0001-7362-9916"
+    affiliation: "Technological University Dublin, Ireland"
+keywords:
+  - finite element
+  - finite element method
+  - FEM
+  - finite element analysis
+  - FEA
+  - computational mechanics
+  - computational modelling
+  - numerical analysis
+  - weak form
+  - variational formulation
+  - Galerkin method
+  - discontinuous Galerkin
+  - symbolic computation
+  - symbolic tensor graph
+  - automatic differentiation
+  - algorithmic differentiation
+  - Einstein notation
+  - tensor contraction
+  - shape functions
+  - basis functions
+  - Lagrange basis
+  - Bernstein basis
+  - B-splines
+  - NURBS
+  - isogeometric analysis
+  - IGA
+  - quadrature
+  - sparse linear algebra
+  - mesh generation
+  - Gmsh
+  - VTK
+  - ParaView
+  - solid mechanics
+  - linear elasticity
+  - heat transfer
+  - Poisson equation
+  - p-Laplacian
+  - scientific computing
+  - computational physics
+  - computational mathematics
+  - applied mathematics
+  - Python

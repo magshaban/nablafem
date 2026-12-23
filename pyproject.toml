@@ -1,0 +1,115 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nablafem"
+version = "0.1.0"
+description = "A lightweight symbolic finite element library with symbolic tensor graphs, Einstein-notation weak forms, and exact element-local automatic differentiation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Maged Shaban", email = "magshaban@gmail.com" }
+]
+maintainers = [
+    { name = "Maged Shaban", email = "magshaban@gmail.com" }
+]
+keywords = [
+    "finite element",
+    "finite element method",
+    "FEM",
+    "finite element analysis",
+    "FEA",
+    "computational mechanics",
+    "computational modelling",
+    "computational modeling",
+    "numerical analysis",
+    "numerical methods",
+    "weak form",
+    "variational formulation",
+    "Galerkin method",
+    "discontinuous Galerkin",
+    "mixed finite element",
+    "symbolic computation",
+    "symbolic tensor graph",
+    "automatic differentiation",
+    "algorithmic differentiation",
+    "Einstein notation",
+    "tensor contraction",
+    "shape functions",
+    "basis functions",
+    "Lagrange basis",
+    "Bernstein basis",
+    "B-splines",
+    "NURBS",
+    "isogeometric analysis",
+    "IGA",
+    "quadrature",
+    "Gauss quadrature",
+    "sparse linear algebra",
+    "sparse assembly",
+    "mesh generation",
+    "Gmsh",
+    "VTK",
+    "ParaView",
+    "solid mechanics",
+    "linear elasticity",
+    "heat transfer",
+    "Poisson equation",
+    "p-Laplacian",
+    "scientific computing",
+    "computational physics",
+    "computational mathematics",
+    "applied mathematics",
+    "Python",
+    "open source",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Computer Aided Engineering",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Education",
+    "Topic :: Education :: Computer Aided Instruction (CAI)",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev  = ["pytest>=7.0"]
+docs = ["sphinx>=7.0", "myst-parser"]
+
+[project.urls]
+Homepage = "https://github.com/magshaban/nablafem"
+Repository = "https://github.com/magshaban/nablafem"
+"Bug Tracker" = "https://github.com/magshaban/nablafem/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
