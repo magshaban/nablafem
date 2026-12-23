@@ -1,6 +1,6 @@
 # nablafem Examples & Gallery
 
-This document presents the worked examples included in `examples/` together with their mathematical formulations, numerical results, and generated figures (stored in `figs/`).
+This document presents the worked examples included in `examples/` together with their mathematical formulations, numerical results, and generated figures (stored in `../figs/`).
 
 ---
 
@@ -60,7 +60,7 @@ L2 error: 3.075e-05
 H1 error: 3.191e-03
 ```
 
-![2D Poisson solution and triangular mesh](figs/poisson_2d.png)
+![2D Poisson solution and triangular mesh](../figs/poisson_2d.png)
 
 ---
 
@@ -110,7 +110,7 @@ lhs = solver.solve_linear("lhs", res, constrain=cons)
 L2 displacement error: ~1e-15 (machine precision on the patch test)
 ```
 
-![2D linear elasticity displacement magnitude](figs/linear_elasticity_2d.png)
+![2D linear elasticity displacement magnitude](../figs/linear_elasticity_2d.png)
 
 ---
 
@@ -154,7 +154,7 @@ lhs = solver.newton("lhs", res, constrain=cons, tol=1e-10, verbose=True)
 Converged! max(u) = ~0.1069
 ```
 
-![p-Laplacian solution field on square mesh](figs/nonlinear_plaplacian.png)
+![p-Laplacian solution field on square mesh](../figs/nonlinear_plaplacian.png)
 
 ---
 
@@ -198,7 +198,7 @@ B-spline DOFs: 100
 L2 error: 1.633e-17
 ```
 
-![B-spline IGA Poisson solution](figs/bspline_iga_poisson.png)
+![B-spline IGA Poisson solution](../figs/bspline_iga_poisson.png)
 
 ---
 
@@ -251,7 +251,7 @@ step  5 (t=0.025): L2 error = 1.126e-03, max(u) = 0.781286
 step 10 (t=0.050): L2 error = 1.073e-03, max(u) = 0.610531
 ```
 
-![Transient heat solution profiles](figs/transient_heat.png)
+![Transient heat solution profiles](../figs/transient_heat.png)
 
 ---
 
@@ -303,7 +303,7 @@ DG DOFs: 60
 L2 error: ~3.6e-03
 ```
 
-![1D DG advection–diffusion solution with boundary-layer zoom](figs/dg_advection_1d.png)
+![1D DG advection–diffusion solution with boundary-layer zoom](../figs/dg_advection_1d.png)
 
 ---
 
@@ -319,5 +319,3 @@ PYTHONPATH=src python3 examples/bspline_iga_poisson.py
 PYTHONPATH=src python3 examples/transient_heat.py
 PYTHONPATH=src python3 examples/dg_advection_1d.py
 ```
-
- 

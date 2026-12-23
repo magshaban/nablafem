@@ -1,18 +1,23 @@
+
+
 # nablafem
 
-**A lightweight symbolic finite element library in Python
-for scientific computing with symbolic tensor graphs, Einstein-notation weak forms, and exact element-local automatic differentiation.**
+**A lightweight symbolic finite element library in Python for scientific computing with symbolic tensor graphs, Einstein-notation weak forms, and exact element-local automatic differentiation.**
+
+<p align="center" style="background-color: white; padding: 12px; border-radius: 8px;">
+  <img src="figs/NablaFEM_Logo.png" alt="nablafem logo" width="250">
+</p>
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-numpy%20%7C%20scipy-green.svg)](#requirements)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-pytest-blueviolet.svg)](#running-tests)
 [![Status](https://img.shields.io/badge/status-alpha-orange.svg)](#roadmap)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25548688.svg)](https://doi.org/10.5281/zenodo.25548688)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0001--7362--9916-A6CE39.svg?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-7362-9916)
 [![Technical Report](https://img.shields.io/badge/report-nablafem__paper.pdf-red.svg)](nablafem_paper.pdf)
 
-**Author:** Maged Shaban  
+**Author:** Dr. Maged Shaban  
 **Affiliations:**  
 - School of Mathematics and Statistics, Technological University Dublin, Dublin, Ireland  
 - Department of Mathematics, Faculty of Science, Fayoum University, Fayoum 63514, Egypt  
@@ -740,6 +745,7 @@ nablafem/
 │   ├── tutorials.md
 │   └── api.md
 ├── figs/
+│   ├── NablaFEM_Logo.png
 │   ├── poisson_2d.png
 │   ├── linear_elasticity_2d.png
 │   ├── nonlinear_plaplacian.png
@@ -816,16 +822,16 @@ If you use `nablafem` in academic work, please cite the software and the accompa
 
 ```bibtex
 @software{nablafem,
-  title  = {nablafem: A Lightweight Symbolic Finite Element Library in Python},
+  title  = {nablafem: A Lightweight Symbolic Finite Element Library in Python for Scientific Computing},
   author = {Shaban, Maged},
   year   = {2026},
   url    = {https://github.com/magshaban/nablafem},
   orcid  = {0000-0001-7362-9916},
-  note   = {Zenodo DOI: 10.5281/zenodo.XXXXXXX}
+  doi    = {10.5281/zenodo.25548688}
 }
 
 @techreport{nablafem_report,
-  title       = {nablafem: A Lightweight Symbolic Finite Element Library in Python for Scientific Computations},
+  title       = {nablafem: A Lightweight Symbolic Finite Element Library in Python for Scientific Computing},
   author      = {Shaban, Maged},
   institution = {Technological University Dublin},
   year        = {2026},
@@ -833,7 +839,7 @@ If you use `nablafem` in academic work, please cite the software and the accompa
 }
 ```
 
-A `CITATION.cff` file is also provided in the repository root and will be archived on Zenodo upon release of `v0.1.0`.
+A `CITATION.cff` file is also provided in the repository root and archived on Zenodo as version `v0.1.0` (`DOI: 10.5281/zenodo.25548688`).
 
 ---
 

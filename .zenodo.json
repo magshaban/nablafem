@@ -4,10 +4,15 @@
       "name": "Shaban, Maged",
       "orcid": "0000-0001-7362-9916",
       "affiliation": "Technological University Dublin, Ireland"
+    },
+    {
+      "name": "Shaban, Maged",
+      "orcid": "0000-0001-7362-9916",
+      "affiliation": "Fayoum University, Fayoum 63514, Egypt"
     }
   ],
-  "title": "nablafem: A lightweight symbolic finite element library",
-  "version": "0.1.0",
+  "title": "nablafem: A Lightweight Symbolic Finite Element Library in Python for Scientific Computing",
+  "version": "0.1.1",
   "access_right": "open",
   "license": "mit",
   "upload_type": "software",
@@ -56,5 +61,5 @@
     "applied mathematics",
     "Python"
   ],
-  "description": "nablafem is a lightweight symbolic finite element library in Python featuring symbolic tensor graphs, Einstein-notation weak forms, and exact element-local automatic differentiation. It supports Lagrange, discontinuous Lagrange, Bernstein, and clamped B-spline bases, with structured and Gmsh mesh import, sparse assembly, and pluggable SciPy/NumPy backends."
+  "description": "nablafem is a lightweight symbolic finite element library in Python for scientific computing, featuring symbolic tensor graphs, Einstein-notation weak forms, and exact element-local automatic differentiation. It supports continuous and discontinuous Lagrange, Bernstein, and clamped tensor-product B-spline bases (isogeometric analysis), structured Cartesian and unstructured simplex mesh generators, ASCII Gmsh .msh v2.2/v4.1 import, Dirichlet L2 boundary projection with droptol, Newton-Raphson and generalised-theta solvers, discontinuous Galerkin operators, sparse SciPy CSR and NumPy dense backends, ParaView VTU/CSV export, optional matplotlib visualization, and an SI physical unit system. Dependencies are limited to numpy and scipy."
 }

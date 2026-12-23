@@ -1,17 +1,32 @@
 cff-version: 1.2.0
 message: "If you use nablafem, please cite it as below."
 type: software
-title: "nablafem: A lightweight symbolic finite element library"
-version: 0.1.0
-date-released: 2026-12-22
+title: "nablafem: A Lightweight Symbolic Finite Element Library in Python for Scientific Computing"
+version: 0.1.1
+date-released: 2026-12-23
 license: MIT
+doi: "10.5281/zenodo.25548688"
 repository-code: "https://github.com/magshaban/nablafem"
 url: "https://github.com/magshaban/nablafem"
+
+abstract: >-
+  nablafem is a lightweight symbolic finite element library in Python for
+  scientific computing, featuring symbolic tensor graphs, Einstein-notation
+  weak forms, and exact element-local automatic differentiation. It supports
+  continuous and discontinuous Lagrange, Bernstein, and clamped tensor-product
+  B-spline bases (isogeometric analysis), structured and unstructured mesh
+  generators, ASCII Gmsh .msh v2.2/v4.1 import, Dirichlet L2 boundary
+  projection, Newton-Raphson and generalised-theta solvers, discontinuous
+  Galerkin operators, sparse SciPy CSR and NumPy dense backends, ParaView
+  VTU/CSV export, optional matplotlib visualization, and an SI physical unit
+  system.
+
 authors:
   - family-names: "Shaban"
     given-names: "Maged"
     orcid: "https://orcid.org/0000-0001-7362-9916"
-    affiliation: "Technological University Dublin, Ireland"
+    affiliation: "School of Mathematics and Statistics, Technological University Dublin, Dublin, Ireland; Department of Mathematics, Faculty of Science, Fayoum University, Fayoum 63514, Egypt"
+
 keywords:
   - finite element
   - finite element method
