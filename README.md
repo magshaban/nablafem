@@ -1,28 +1,26 @@
-
-
 # nablafem
 
 **A lightweight symbolic finite element library in Python for scientific computing with symbolic tensor graphs, Einstein-notation weak forms, and exact element-local automatic differentiation.**
 
-<p align="center" style="background-color: white; padding: 12px; border-radius: 8px;">
-  <img src="figs/NablaFEM_Logo.png" alt="nablafem logo" width="250">
-</p>
-
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-numpy%20%7C%20scipy-green.svg)](#requirements)
-[![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://github.com/magshaban/nablafem/blob/main/LICENSE)
 [![Tests](https://img.shields.io/badge/tests-pytest-blueviolet.svg)](#running-tests)
-[![Status](https://img.shields.io/badge/status-alpha-orange.svg)](#roadmap)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25548688.svg)](https://doi.org/10.5281/zenodo.25548688)
+[![Status](https://img.shields.io/badge/status-alpha-orange.svg)](#citation--archiving)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25548687.svg)](https://doi.org/10.5281/zenodo.25548687)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0001--7362--9916-A6CE39.svg?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-7362-9916)
-[![Technical Report](https://img.shields.io/badge/report-nablafem__paper.pdf-red.svg)](nablafem_paper.pdf)
+[![Technical Report](https://img.shields.io/badge/report-nablafem__paper.pdf-red.svg)](https://github.com/magshaban/nablafem/blob/main/nablafem_paper.pdf)
 
 **Author:** Dr. Maged Shaban  
 **Affiliations:**  
 - School of Mathematics and Statistics, Technological University Dublin, Dublin, Ireland  
 - Department of Mathematics, Faculty of Science, Fayoum University, Fayoum 63514, Egypt  
 **ORCID:** [0000-0001-7362-9916](https://orcid.org/0000-0001-7362-9916)  
-**Full technical report:** [`nablafem_paper.pdf`](nablafem_paper.pdf)
+**Full technical report:** [`nablafem_paper.pdf`](https://github.com/magshaban/nablafem/blob/main/nablafem_paper.pdf)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/magshaban/nablafem/main/figs/NablaFEM_Logo.png" alt="nablafem logo" width="260">
+</p>
 
 ---
 
@@ -45,11 +43,12 @@
 8. [Installation](#installation)
 9. [Advanced Usage](#advanced-usage)
 10. [Architecture](#architecture)
-11. [Module Layout](#module-layout)
-12. [Running Tests](#running-tests)
-13. [Documentation](#documentation)
-14. [Citation & Archiving](#citation--archiving)
-15. [License](#license)
+11. [Performance & Parallel Computing](#performance--parallel-computing)
+12. [Module Layout](#module-layout)
+13. [Running Tests](#running-tests)
+14. [Documentation](#documentation)
+15. [Citation & Archiving](#citation--archiving)
+16. [License](#license)
 
 ---
 
@@ -74,7 +73,7 @@ lhs = solver.solve_linear("lhs", res, constrain=cons)
 
 It depends only on `numpy` and `scipy`, and is designed to be **read end-to-end in an afternoon** — small enough to understand, complete enough to solve real problems.
 
-For the full mathematical description, architecture, and benchmark results, see [`nablafem_paper.pdf`](nablafem_paper.pdf).
+For the full mathematical description, architecture, and benchmark results, see [`nablafem_paper.pdf`](https://github.com/magshaban/nablafem/blob/main/nablafem_paper.pdf).
 
 ---
 
@@ -87,6 +86,7 @@ For the full mathematical description, architecture, and benchmark results, see 
 | **Sparse by construction** | Element-local DOF indices propagate through every expression node |
 | **Extensible to IGA** | B-spline bases ship today (`domain.basis("spline", degree=p, continuity=c)`), and the basis/transform abstraction is designed to extend to NURBS and general CAD geometry |
 | **Lightweight & fast** | ~14 modules, vectorised NumPy element kernels, sparse COO→CSR assembly, no C extensions required, no hidden global state |
+| **Parallel-ready** | Element loops are vectorised and side-effect-free; assembly is a scatter-add, naturally parallelisable across elements (threaded/multiprocessing assembly planned) |
 | **Visualization included** | Optional matplotlib plotting of meshes, fields, and boundary groups |
 | **Standalone** | No dependency on any other FEM framework |
 
@@ -172,16 +172,6 @@ The design is built for extension:
 - `to_vtu` — ASCII VTK UnstructuredGrid (`.vtu`) for ParaView; accepts NumPy arrays or symbolic `TensorExpr`s evaluated at corner vertices; 2D vectors are zero-padded to 3D.
 - `save_csv` — equal-length 1D columns.
 - `visualize.plot_mesh`, `visualize.plot_field`, `visualize.plot_boundary_groups` — matplotlib-backed 2D mesh and field plots.
-
-### Visualization (`nablafem.visualize`)
-
-Lightweight plotting built on **matplotlib** — inspect meshes and fields without leaving Python:
-
-- `plot_mesh(topology, ax=None, ...)` — wireframe of 2D meshes with boundary groups highlighted.
-- `plot_field(topology, expr, arguments=None, ax=None, ...)` — filled contour / pcolormesh of a symbolic `TensorExpr` evaluated at nodes (2D) or along a line (1D).
-- `plot_boundary_groups(topology, ax=None, ...)` — colour-coded exterior boundary and interface facets.
-- Works with both `RectilinearTopology` and `UnstructuredTopology`, and accepts `lhs=...` arguments exactly like `domain.integrate`.
-- `matplotlib` is an **optional** dependency (`pip install nablafem[plot]`); the rest of the package remains NumPy/SciPy-only.
 
 ### Physical units (`nablafem.unit`)
 
@@ -447,402 +437,19 @@ PYTHONPATH=src python3 examples/poisson_2d.py
 ## Results & Figures
 
 ### 1. 2D Poisson (triangular mesh)
-![2D Poisson solution and mesh](figs/poisson_2d.png)
+![2D Poisson solution and mesh](https://raw.githubusercontent.com/magshaban/nablafem/main/figs/poisson_2d.png)
 
 ### 2. 2D plane-strain linear elasticity (uniaxial tension patch test)
-![2D linear elasticity displacement magnitude](figs/linear_elasticity_2d.png)
+![2D linear elasticity displacement magnitude](https://raw.githubusercontent.com/magshaban/nablafem/main/figs/linear_elasticity_2d.png)
 
 ### 3. Nonlinear p-Laplacian
-![p-Laplacian solution field](figs/nonlinear_plaplacian.png)
+![p-Laplacian solution field](https://raw.githubusercontent.com/magshaban/nablafem/main/figs/nonlinear_plaplacian.png)
 
 ### 4. B-spline IGA Poisson
-![B-spline IGA Poisson solution](figs/bspline_iga_poisson.png)
+![B-spline IGA Poisson solution](https://raw.githubusercontent.com/magshaban/nablafem/main/figs/bspline_iga_poisson.png)
 
 ### 5. Transient 1D heat equation (Crank–Nicolson)
-![Transient heat solution profiles](figs/transient_heat.png)
+![Transient heat solution profiles](https://raw.githubusercontent.com/magshaban/nablafem/main/figs/transient_heat.png)
 
 ### 6. 1D DG advection–diffusion
-![1D DG advection-diffusion solution with boundary-layer zoom](figs/dg_advection_1d.png)
-
----
-
-## Installation
-
-### Requirements
-
-- Python **3.9+**
-- `numpy >= 1.24`
-- `scipy >= 1.10`
-- `matplotlib >= 3.7` (optional, for `nablafem.visualize`)
-- `pytest >= 7.0` (optional, for the test suite)
-
-### Install from source
-
-```bash
-git clone https://github.com/magshaban/nablafem.git
-cd nablafem
-pip install -e .
-```
-
-Or, without installing:
-
-```bash
-PYTHONPATH=src python3 examples/poisson_2d.py
-```
-
-### Editable install with dev dependencies
-
-```bash
-pip install -e ".[dev]"
-```
-
-### Optional plotting extra
-
-```bash
-pip install -e ".[plot]"
-```
-
----
-
-## Advanced Usage
-
-### Energy functional minimisation (double AD Hessian)
-
-Instead of writing the weak form by hand, write the scalar energy functional
-
-$$\Pi(u) = \int_\Omega \left(\tfrac{1}{2}|\nabla u|^2 - f u\right) dV$$
-
-and let `solver.optimize` differentiate it twice:
-
-```python
-energy = domain.integral("(0.5 u_,i u_,i - f u) dV" @ ns, degree=6)
-lhs = solver.optimize("lhs", energy, constrain=cons)
-```
-
-### Nonlinear p-Laplacian (Newton-Raphson + AD)
-
-Minimise
-
-$$E(u) = \int_\Omega \left[\tfrac{1}{p}(|\nabla u|^2 + \varepsilon)^{p/2} - f u\right] dV, \qquad p = 3:$$
-
-```python
-p, eps = 3.0, 1e-4
-energy = domain.integral(f"(1 / {p}) (u_,i u_,i + {eps})^({p / 2}) dV - f u dV" @ ns, degree=4)
-res = energy.derivative("lhs")
-lhs = solver.newton("lhs", res, constrain=cons, tol=1e-10, verbose=True)
-```
-
-### 2D plane-strain linear elasticity
-
-With Lamé parameters $\lambda, \mu$, strain $\varepsilon_{ij} = \tfrac12(u_{i,j} + u_{j,i})$, and stress $\sigma_{ij} = \lambda \varepsilon_{kk}\delta_{ij} + 2\mu \varepsilon_{ij}$, equilibrium in weak form is $\int_\Omega \sigma_{ij}\, \partial_j v_i\, dV = \int_{\Gamma_N} t_i v_i\, dS$:
-
-```python
-ns.ubasis = domain.basis("std", degree=1).vector(2)
-ns.u_i = "ubasis_ni ?lhs_n"
-ns.lam = 1.0
-ns.mu = 0.5
-ns.eps_ij = "0.5 (u_i,j + u_j,i)"
-ns.stress_ij = "lam eps_kk delta_ij + 2 mu eps_ij"
-ns.traction = np.array([0.2, 0.0])
-
-sqr_x = domain.boundary["left"].integral("u_0^2 dS" @ ns, degree=2)
-sqr_y = domain.boundary["bottom,top"].integral("u_1^2 dS" @ ns, degree=2)
-cons = solver.optimize("lhs", sqr_x + sqr_y, droptol=1e-15)
-
-res = (domain.integral("ubasis_ni,j stress_ij dV" @ ns, degree=2)
-       - domain.boundary["right"].integral("ubasis_ni traction_i dS" @ ns, degree=2))
-lhs = solver.solve_linear("lhs", res, constrain=cons)
-```
-
-### Isogeometric analysis with C¹ B-splines
-
-Use B-splines with continuity $C^c$:
-
-```python
-domain, geom = mesh.unitsquare(5, 5)
-ns.basis = domain.basis("spline", degree=2)  # C^1 continuity by default
-ns.u = "basis_n ?lhs_n"
-ns.f = "2 (x_0 (1 - x_0) + x_1 (1 - x_1))"
-
-cons = solver.optimize("lhs",
-    domain.boundary["left,right,bottom,top"].integral("u^2 dS" @ ns, degree=4),
-    droptol=1e-15)
-res = domain.integral("∇_i(basis_n) ∇_i(u) dV - f basis_n dV" @ ns, degree=4)
-lhs = solver.solve_linear("lhs", res, constrain=cons)
-```
-
-### Transient heat equation (Crank-Nicolson)
-
-For $\partial_t u - \Delta u = 0$:
-
-$$M(u^{n+1} - u^n) + \Delta t\Big[\theta K u^{n+1} + (1-\theta) K u^n\Big] = 0,$$
-
-with $M_{mn} = \int_\Omega N_m N_n\,dV$ (inertia) and $K_{mn} = \int_\Omega \nabla N_m \cdot \nabla N_n\,dV$ (residual):
-
-```python
-domain, geom = mesh.rectilinear([np.linspace(0, 1, 17)])
-ns.basis = domain.basis("std", degree=1)
-ns.u = "basis_n ?lhs_n"
-ns.u0 = "sin(pi x_0)"
-
-lhs0 = solver.optimize("lhs", domain.integral("(u - u0)^2 dV" @ ns, degree=4))
-cons = solver.optimize("lhs",
-    domain.boundary["left,right"].integral("u^2 dS" @ ns, degree=2),
-    droptol=1e-15)
-
-inertia = domain.integral("basis_n u dV" @ ns, degree=2)
-residual = domain.integral("basis_n,i u_,i dV" @ ns, degree=2)
-
-for step, sol in enumerate(
-    solver.theta_method("lhs", residual, inertia, timestep=0.005,
-                        lhs0=lhs0, theta=0.5, nsteps=10, constrain=cons),
-    start=1,
-):
-    print(f"step {step:2d}: max(u) = {np.max(sol):.6f}")
-```
-
-### Gmsh import & ParaView export
-
-```python
-domain, geom = mesh.gmsh("mesh.msh")  # ASCII .msh v2.2 and v4.1
-ns.basis = domain.basis("std", degree=1)
-ns.u = "basis_n ?lhs_n"
-
-cons = solver.optimize("lhs", domain.boundary["left"].integral("u^2 dS" @ ns, degree=2), droptol=1e-15)
-res = domain.integral("basis_n,i u_,i dV - basis_n dV" @ ns, degree=2)
-lhs = solver.solve_linear("lhs", res, constrain=cons)
-
-export.to_vtu("solution.vtu", domain,
-              point_data={"u": ns.u, "grad_u": fn.grad(ns.u, geom)},
-              arguments={"lhs": lhs})
-export.save_csv("dofs.csv", {"dof": range(len(lhs)), "u": lhs})
-```
-
-### Visualize a solution
-
-```python
-import matplotlib.pyplot as plt
-from nablafem import Namespace, mesh, solver, visualize
-
-domain, geom = mesh.unitsquare(16, 16)
-ns = Namespace()
-ns.x = geom
-ns.define_for("x", jacobians=("dV", "dS"))
-ns.basis = domain.basis("std", degree=1)
-ns.u = "basis_n ?lhs_n"
-ns.f = "2 pi^2 sin(pi x_0) sin(pi x_1)"
-
-cons = solver.optimize("lhs",
-    domain.boundary["left,right,bottom,top"].integral("u^2 dS" @ ns, degree=4),
-    droptol=1e-15)
-res = domain.integral("∇_i(basis_n) ∇_i(u) dV - f basis_n dV" @ ns, degree=4)
-lhs = solver.solve_linear("lhs", res, constrain=cons)
-
-fig, ax = plt.subplots()
-visualize.plot_mesh(domain, ax=ax, alpha=0.3)
-visualize.plot_field(domain, ns.u, arguments={"lhs": lhs}, ax=ax, cmap="viridis")
-ax.set_title("Poisson solution u(x, y)")
-plt.show()
-```
-
-### Physical units
-
-```python
-from nablafem.unit import SI, Quantity, parse_unit
-
-L = 2.0 * SI.m
-E = 210.0 * SI.GPa
-stress = 10.0 * SI.MPa
-print(stress.in_units(SI.Pa))   # 1e7
-print((E * 1.0).is_dimensionless)  # False
-```
-
-### Scripting without installation
-
-All examples run directly from the repository root:
-
-```bash
-PYTHONPATH=src python3 examples/poisson_2d.py
-PYTHONPATH=src python3 examples/nonlinear_plaplacian.py
-PYTHONPATH=src python3 examples/linear_elasticity_2d.py
-PYTHONPATH=src python3 examples/bspline_iga_poisson.py
-PYTHONPATH=src python3 examples/transient_heat.py
-PYTHONPATH=src python3 examples/dg_advection_1d.py
-```
-
----
-
-## Architecture
-
-`nablafem` separates **mesh topology**, **geometry mapping**, **symbolic weak forms**, **quadrature sampling**, **solvers**, **export**, and **visualization**:
-
-```text
-                  ┌─────────────────────────────────────────────┐
-                  │                 mesh                        │
-                  │  rectilinear · triangles · tetrahedra · gmsh│
-                  └──────────────────────┬──────────────────────┘
-                                         │
-                                         ▼
-   ┌───────────────────┐      ┌───────────────────────┐
-   │  element / points │◄─────┤      topology         │
-   │  references, quad │      │  bulk · boundary ·    │
-   └───────────────────┘      │  interfaces           │
-                              └───────────┬───────────┘
-                                          │
-              ┌───────────────────────────┼───────────────────────────┐
-              ▼                           ▼                           ▼
-      ┌───────────────┐           ┌───────────────┐           ┌───────────────┐
-      │  function     │◄─────────►│  expression   │           │   transform   │
-      │  TensorExpr   │           │  Namespace    │           │   affine /    │
-      │  sparse AD    │           │  weak forms   │           │   isoparam.   │
-      └───────┬───────┘           └───────────────┘           └───────────────┘
-              │
-              ▼
-      ┌───────────────┐      ┌───────────────┐
-      │   sample      │─────►│    solver     │
-      │  Sample       │      │  linear ·     │
-      │  Integral     │      │  Newton · θ   │
-      └───────────────┘      └───────┬───────┘
-                                     │
-                     ┌───────────────┴───────────────┐
-                     ▼                               ▼
-             ┌───────────────┐               ┌───────────────┐
-             │    export     │               │    matrix     │
-             │  VTU · CSV    │               │  scipy · numpy│
-             └───────┬───────┘               └───────────────┘
-                     │
-                     ▼
-             ┌───────────────┐
-             │  visualize    │
-             │  matplotlib   │
-             │  contour ·    │
-             │  field · mesh │
-             └───────────────┘
-```
-
-### Performance notes
-
-- **Vectorised evaluation** — every `TensorExpr` node evaluates on an element's full quadrature point set in a single NumPy operation.
-- **Element-local sparse AD** — Jacobians and Hessians are assembled as `(n_local, n_local)` blocks straight into COO storage, never as dense global matrices.
-- **Pluggable backends** — SciPy CSR (`spsolve`, `cg`, `gmres`) or NumPy dense, selectable globally or per solve.
-- **No heavy runtime** — only `numpy` and `scipy`; import time and memory footprint stay small.
-
----
-
-## Module Layout
-
-```text
-nablafem/
-├── pyproject.toml
-├── README.md
-├── LICENSE
-├── CITATION.cff
-├── EXAMPLES.md
-├── nablafem_paper.pdf
-├── docs/
-│   ├── index.md
-│   ├── concepts.md
-│   ├── tutorials.md
-│   └── api.md
-├── figs/
-│   ├── NablaFEM_Logo.png
-│   ├── poisson_2d.png
-│   ├── linear_elasticity_2d.png
-│   ├── nonlinear_plaplacian.png
-│   ├── bspline_iga_poisson.png
-│   ├── transient_heat.png
-│   └── dg_advection_1d.png
-├── examples/
-│   ├── poisson_2d.py
-│   ├── nonlinear_plaplacian.py
-│   ├── linear_elasticity_2d.py
-│   ├── bspline_iga_poisson.py
-│   ├── transient_heat.py
-│   └── dg_advection_1d.py
-├── src/nablafem/
-│   ├── numeric.py       # Quadrature math, Lagrange/Bernstein/B-spline 1D evaluators
-│   ├── unit.py          # Lightweight dimension-checked SI physical units
-│   ├── points.py        # Hypercube & simplex quadrature and evaluation point sets
-│   ├── element.py       # Reference elements (Point, Line, Square, Cube, Tri, Tet)
-│   ├── transform.py     # Affine, isoparametric & composed transforms, Nanson normals
-│   ├── topology.py      # Rectilinear, Unstructured, Boundary/Interface, B-spline basis
-│   ├── mesh.py          # Structured generators & Gmsh .msh v2.2/v4.1 ASCII parser
-│   ├── function.py      # Symbolic tensor graph, exact sparse-DOF AD, calculus & DG ops
-│   ├── expression.py    # Einstein-notation weak-form parser & Namespace
-│   ├── sample.py        # Quadrature Sample & differentiable multi-domain Integral
-│   ├── sparse.py        # COO/CSR sparse accumulator utilities
-│   ├── matrix/          # Abstract Matrix + SciPy CSR & NumPy dense backends
-│   ├── solver.py        # solve_linear, newton, optimize, theta_method, impliciteuler
-│   ├── export.py        # ParaView ASCII VTU XML & CSV exporters
-│   └── visualize.py     # matplotlib mesh & field plotting (optional dependency)
-└── tests/
-    ├── test_elements_points.py
-    ├── test_function_ad.py
-    ├── test_mesh_topology.py
-    └── test_solver_pde.py
-```
-
----
-
-## Running Tests
-
-```bash
-pytest -v
-```
-
-The suite covers:
-
-- `tests/test_elements_points.py` — reference elements and quadrature rules.
-- `tests/test_function_ad.py` — symbolic graph and automatic differentiation.
-- `tests/test_mesh_topology.py` — mesh generators, boundaries, interfaces.
-- `tests/test_solver_pde.py` — end-to-end linear and nonlinear PDE solves.
-
-You can also run tests without installing:
-
-```bash
-PYTHONPATH=src pytest -v
-```
-
----
-
-## Documentation
-
-- [`nablafem_paper.pdf`](nablafem_paper.pdf) — **full technical report** with mathematical formulations, architecture, and benchmark results.
-- [`docs/index.md`](docs/index.md) — overview and package layout.
-- [`docs/concepts.md`](docs/concepts.md) — architecture, sparse local AD, Einstein notation.
-- [`docs/tutorials.md`](docs/tutorials.md) — worked examples from Poisson to elasticity.
-- [`docs/api.md`](docs/api.md) — module-by-module API reference.
-- [`EXAMPLES.md`](EXAMPLES.md) — full gallery with mathematical formulations and generated figures.
-
----
-
-## Citation & Archiving
-
-If you use `nablafem` in academic work, please cite the software and the accompanying technical report.
-
-```bibtex
-@software{nablafem,
-  title  = {nablafem: A Lightweight Symbolic Finite Element Library in Python for Scientific Computing},
-  author = {Shaban, Maged},
-  year   = {2026},
-  url    = {https://github.com/magshaban/nablafem},
-  orcid  = {0000-0001-7362-9916},
-  doi    = {10.5281/zenodo.25548688}
-}
-
-@techreport{nablafem_report,
-  title       = {nablafem: A Lightweight Symbolic Finite Element Library in Python for Scientific Computing},
-  author      = {Shaban, Maged},
-  institution = {Technological University Dublin},
-  year        = {2026},
-  note        = {Technical report available at \url{https://github.com/magshaban/nablafem/blob/main/nablafem_paper.pdf}}
-}
-```
-
-A `CITATION.cff` file is also provided in the repository root and archived on Zenodo as version `v0.1.0` (`DOI: 10.5281/zenodo.25548688`).
-
----
-
-## License
-
-MIT — see [`LICENSE`](LICENSE).
+![1D DG advection-diffusion solution with boundary-layer zoom](https://raw.githubusercontent.com/magshaban/nablafem/main/figs/dg
