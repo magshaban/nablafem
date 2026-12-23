@@ -4,7 +4,7 @@ from . import element, export, expression, function, matrix, mesh, numeric, poin
 from .expression import Namespace
 from .sample import Integral, Sample
 
-__version__ = "0.1.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "__version__",

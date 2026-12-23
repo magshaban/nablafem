@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nablafem"
-version = "0.1.1"
+version = "1.1.0"
 description = "A lightweight symbolic finite element library in Python for scientific computing, with symbolic tensor graphs, Einstein-notation weak forms, and exact element-local automatic differentiation."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -107,7 +107,7 @@ Homepage = "https://github.com/magshaban/nablafem"
 Repository = "https://github.com/magshaban/nablafem"
 "Bug Tracker" = "https://github.com/magshaban/nablafem/issues"
 "Technical Report" = "https://github.com/magshaban/nablafem/blob/main/nablafem_paper.pdf"
-"Zenodo DOI" = "https://doi.org/10.5281/zenodo.25548688"
+"Zenodo DOI" = "https://doi.org/10.5281/zenodo.25548687"
 
 [tool.setuptools.packages.find]
 where = ["src"]

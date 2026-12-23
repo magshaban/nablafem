@@ -4,15 +4,10 @@
       "name": "Shaban, Maged",
       "orcid": "0000-0001-7362-9916",
       "affiliation": "Technological University Dublin, Ireland"
-    },
-    {
-      "name": "Shaban, Maged",
-      "orcid": "0000-0001-7362-9916",
-      "affiliation": "Fayoum University, Fayoum 63514, Egypt"
     }
   ],
   "title": "nablafem: A Lightweight Symbolic Finite Element Library in Python for Scientific Computing",
-  "version": "0.1.1",
+  "version": "1.1.0",
   "access_right": "open",
   "license": "mit",
   "upload_type": "software",
